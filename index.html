@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flying Words</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #FEDCDB;
+      font-family: Arial, sans-serif;
+    }
+
+    .word {
+      position: absolute;
+      font-size: 6rem; /* bigger text */
+      color: #4B0082; /* dark purple */
+      text-shadow: 3px 3px 8px #2e0050; /* darker purple shadow */
+      white-space: nowrap;
+
+      animation: flash 1.5s infinite; /* slightly slower flashing */
+    }
+
+    @keyframes flash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+  <div class="word" id="word">men are stupid</div>
+
+  <script>
+    const el = document.getElementById("word");
+
+    let x = 100;
+    let y = 100;
+    let dx = 1.2; // slower horizontal speed
+    let dy = 1.2; // slower vertical speed
+    let angle = 0;
+
+    function animate() {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const rect = el.getBoundingClientRect();
+
+      x += dx;
+      y += dy;
+      angle += 0.5; // slower rotation
+
+      // Bounce off edges
+      if (x + rect.width >= width || x <= 0) dx *= -1;
+      if (y + rect.height >= height || y <= 0) dy *= -1;
+
+      el.style.transform = `translate(${x}px, ${y}px) rotate(${angle}deg)`;
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
